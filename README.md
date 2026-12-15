@@ -1,35 +1,40 @@
-# Binray — Zero-Upload File & Security Autopsy Lab
+# Binray — Zero-Upload File, Network & Sandbox Autopsy Lab
 
-Binray is a two-layer file, network, data, and security inspection workbench combining a zero-upload **Rust → WebAssembly** static engine with an isolated **Linux sandbox (`rust-sandbox` / `rsb`)** detonation backend.
+[![Binray CI](https://github.com/Shura5860/Binray/actions/workflows/ci.yml/badge.svg)](https://github.com/Shura5860/Binray/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-E03C28.svg)](LICENSE)
+[![Live App](https://img.shields.io/badge/Live-binray.pages.dev-EDEAE4.svg)](https://binray.pages.dev)
 
-## Architecture
+**Binray** is a zero-upload file, network, data, and security autopsy workbench powered by **Rust → WebAssembly** in browser memory and an optional isolated **Linux sandbox (`rust-sandbox` / `rsb`)** backend.
 
-- **Layer 1 — Static WASM Engine (`crates/binray-*` → `pkg/all`)**
-  Runs 100% inside a browser Web Worker using streaming `File.slice()` reads:
-  - **Binary & Malware (`binray-binary`):** ELF, PE/COFF, Mach-O, WASM headers, NX/PIE/RELRO/Canary flags, section entropy, imports/exports.
-  - **Network Forensics (`binray-net`):** PCAP & PCAPNG DNS queries, TLS ClientHello SNI, JA3 MD5 fingerprints, host topology.
-  - **Data & AI Models (`binray-data`):** SQLite 3 B-tree explorer, Apache Parquet Thrift footer inspection, GGUF/Safetensors header + interactive KV-cache VRAM simulator.
-  - **Document & Archive Audit (`binray-doc`):** PDF hidden `/JavaScript`, `/OpenAction`, URI indicators, ZIP/TAR ZipSlip traversal & bomb checks.
-- **Layer 2 — Dynamic Sandbox (`crates/binray-gateway` + `rsb-sandbox`)**
-  Optional Linux worker executing untrusted Python, Node.js, and Shell snippets in rootless `clone3` namespaces, Landlock LSM, Seccomp BPF, OverlayFS CoW (`--cow`), and Cgroups v2 (`128 MB` RAM, `5s` timeout), exporting behavioral telemetry and downloadable `sandbox.toml`.
+**Live Application:** [https://binray.pages.dev](https://binray.pages.dev) · [Türkçe (TR)](https://binray.pages.dev/tr/)
 
-## Workspace Layout
+---
 
-- `crates/`: Rust crates (`binray-core`, `binray-binary`, `binray-net`, `binray-data`, `binray-doc`, `binray-wasm`, `binray-gateway`, `binray-samples`)
-- `web/`: Astro + React 19 + Tailwind CSS v4 frontend (`en` and `tr` routes)
-- `deploy/`: Systemd unit files and Caddy reverse-proxy config for Linux VPS deployment
+## Forensic Tools
 
-## Quick Start
+| Tool | Layer | Supported Formats & Capabilities | Link |
+| :--- | :--- | :--- | :--- |
+| **Binary & Malware X-Ray** | WASM (Zero-Upload) | ELF, PE/EXE, Mach-O, WASM · NX/PIE/RELRO/Canary flags, section entropy, imports/exports, IOC scan | [Open Inspector →](https://binray.pages.dev/inspect/elf-pe-binary) |
+| **PCAP & Network Forensics** | WASM (Zero-Upload) | PCAP, PCAPNG · DNS queries, TLS ClientHello SNI, JA3 MD5 fingerprints, host topology | [Open PCAP Viewer →](https://binray.pages.dev/inspect/pcap-viewer) |
+| **Data & Storage Schemas** | WASM (Zero-Upload) | SQLite 3, Apache Parquet · B-tree schema explorer, sample rows, Thrift footer reader | [Open Data Explorer →](https://binray.pages.dev/inspect/sqlite-viewer) |
+| **Model & VRAM Telemetry** | WASM (Zero-Upload) | GGUF v3, Safetensors · Tensor inspection, quantization summary, interactive KV-cache VRAM simulator | [Open Model Inspector →](https://binray.pages.dev/inspect/gguf-model) |
+| **Document & Archive Audit** | WASM (Zero-Upload) | PDF, ZIP, TAR · Embedded `/JavaScript` & `/OpenAction` detection, ZipSlip traversal & compression ratio checks | [Open Doc Auditor →](https://binray.pages.dev/inspect/pdf-security) |
+| **Isolated Sandbox Detonation** | Linux (`rsb` v0.3) | Python, Node.js, Shell · Ephemeral CoW diffs, `smoltcp` sinkhole capture, downloadable `sandbox.toml` | [Launch Terminal →](https://binray.pages.dev/sandbox/detonate) |
 
-```bash
-# Rust checks & tests
-cargo test --workspace
-cargo clippy --workspace --all-targets -- -D warnings
+---
 
-# Frontend dev & static production build
-npm --prefix web install
-npm --prefix web run dev
-npm --prefix web run typecheck && npm --prefix web run build && npm --prefix web run test:smoke
-```
+## Privacy & Security Architecture
 
-See [`ARCHITECTURE.md`](ARCHITECTURE.md), [`DESIGN.md`](DESIGN.md), and [`deploy/README.md`](deploy/README.md) for full details.
+- **Zero-Upload Static Analysis:** Layer-1 parsers run exclusively inside a client-side Web Worker using streaming `File.slice()` reads — inspected binaries, packet captures, databases, weights, and documents never leave the user's browser.
+- **Hardened Web Delivery:** Shipped with hash-locked `Content-Security-Policy` (no `unsafe-inline` in `script-src`), `Strict-Transport-Security`, `COOP: same-origin`, `COEP: credentialless`, and `X-Frame-Options: DENY`.
+- **Fail-Closed Dynamic Detonation (Layer 2):** When enabled, untrusted scripts execute in rootless `clone3` namespaces, Landlock LSM, Seccomp-BPF, OverlayFS CoW (`--cow`), and delegated cgroups v2 (`5s` timeout, `128 MB` RAM, `32` PIDs), backed by Cloudflare Turnstile and per-IP concurrency/rate limits.
+
+---
+
+## Powered by `rust-sandbox`
+
+Binray also serves as the live interactive showcase and automatic `sandbox.toml` policy generator for **[`rust-sandbox` (`rsb`)](https://github.com/Shura5860/rust-sandbox)**.
+
+- Architecture & crate overview: [`ARCHITECTURE.md`](ARCHITECTURE.md)
+- Self-hosted Layer-2 VPS deployment & hardening: [`deploy/README.md`](deploy/README.md)
+- License: [`LICENSE`](LICENSE)
