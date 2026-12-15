@@ -28,7 +28,7 @@ const siteOrigin = Astro.site ?? new URL('https://binray.dev');
 const canonicalUrl = new URL(localizePath(currentPath, locale), siteOrigin);
 const enUrl = new URL(localizePath(currentPath, 'en'), siteOrigin);
 const trUrl = new URL(localizePath(currentPath, 'tr'), siteOrigin);
-const ogImageUrl = new URL('/og-image.png', siteOrigin).href;
+const ogImageUrl = new URL('/og-image.png?v=2', siteOrigin).href;
 const ldItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 ---
@@ -55,6 +55,8 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl.href} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={locale === 'tr' ? 'tr_TR' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
