@@ -1,0 +1,46 @@
+[Unit]
+Description=Binray Sandbox HTTP Gateway
+After=network-online.target rsb-daemon.service
+Requires=rsb-daemon.service
+
+[Service]
+Type=simple
+User=binray-gw
+Group=rsb
+Environment=BINRAY_ENV=production
+Environment=BINRAY_BIND_ADDR=127.0.0.1:8080
+Environment=BINRAY_RUNNER_MODE=daemon
+Environment=BINRAY_RSB_SOCKET=/run/rsb/rsb.sock
+Environment=BINRAY_MAX_WORKERS=4
+Environment=BINRAY_MAX_SCRIPT_BYTES=131072
+Environment=BINRAY_TIMEOUT_MS=5000
+Environment=BINRAY_MEMORY_LIMIT_MB=128
+Environment=BINRAY_PIDS_MAX=32
+Environment=BINRAY_RATE_LIMIT_PER_HOUR=20
+Environment=BINRAY_MAX_CONCURRENT_PER_IP=1
+Environment=BINRAY_TRUSTED_IP_HEADER=x-real-ip
+Environment=BINRAY_ALLOWED_ORIGIN=https://binray.dev
+Environment=BINRAY_COW_BASE_DIR=/run/binray-cow
+EnvironmentFile=/etc/binray/secrets.env
+ExecStart=/usr/local/bin/binray-gateway
+Restart=always
+RestartSec=2
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallFilter=@system-service
+TemporaryFileSystem=/run/binray-cow:size=64M,mode=0700
+
+[Install]
+WantedBy=multi-user.target

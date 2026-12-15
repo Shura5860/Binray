@@ -1,0 +1,12 @@
+---
+import ToolPageView from '../../components/inspector/ToolPageView.astro';
+import { INSPECT_SLUGS, type InspectSlug } from '../../i18n/toolDocs';
+
+export function getStaticPaths() {
+  return INSPECT_SLUGS.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params as { slug: InspectSlug };
+---
+
+<ToolPageView slug={slug} locale="en" />

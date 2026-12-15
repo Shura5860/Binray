@@ -1,0 +1,176 @@
+---
+import { localizePath } from '../../i18n/tools';
+import type { Locale } from '../../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isTr = locale === 'tr';
+---
+
+<div class="max-w-[1260px] mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]">
+  {/* 01 / STATIC ANATOMY */}
+  <article id="anatomy" class="group py-10 lg:pr-8 flex flex-col justify-between gap-6">
+    <div class="space-y-5">
+      <div class="font-mono text-xs tracking-wider uppercase flex items-center gap-2">
+        <span class="text-[var(--accent)] font-bold">01</span>
+        <span class="text-[var(--text-muted)]">/</span>
+        <span class="text-[var(--text-primary)] font-semibold">{isTr ? 'STATİK ANATOMİ' : 'STATIC ANATOMY'}</span>
+      </div>
+
+      <div class="grid grid-cols-[1.15fr_1fr] gap-3 items-center min-h-[196px]">
+        <svg viewBox="0 0 216 188" shape-rendering="geometricPrecision" class="w-full h-auto block" aria-hidden="true">
+          <defs>
+            <pattern id="hatch-01" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="var(--border-strong)" stroke-width="1" />
+            </pattern>
+          </defs>
+          {/* Layer 3 (Bottom): WASM Header */}
+          <polygon points="22,138 104,110 186,138 104,166" fill="var(--bg-surface)" stroke="var(--text-muted)" stroke-width="1" />
+          <polygon points="40,138 104,116 168,138 104,160" fill="none" stroke="var(--border-strong)" stroke-width="0.9" />
+          <polygon points="22,138 104,166 104,182 22,154" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="0.9" />
+          <polygon points="104,166 186,138 186,154 104,182" fill="var(--bg-canvas)" stroke="var(--border-strong)" stroke-width="0.9" />
+          <line x1="186" y1="138" x2="212" y2="138" stroke="var(--text-muted)" stroke-width="1" />
+
+          {/* Layer 2 (Middle): PE Header */}
+          <polygon points="22,86 104,58 186,86 104,114" fill="var(--bg-surface)" />
+          <polygon points="22,86 104,58 186,86 104,114" fill="url(#hatch-01)" stroke="var(--text-secondary)" stroke-width="1" />
+          <polygon points="22,86 104,114 104,128 22,100" fill="var(--bg-surface)" stroke="var(--text-muted)" stroke-width="0.9" />
+          <polygon points="104,114 186,86 186,100 104,128" fill="var(--bg-surface)" stroke="var(--text-muted)" stroke-width="0.9" />
+          <line x1="46" y1="94" x2="46" y2="108" stroke="var(--border-strong)" stroke-width="0.9" />
+          <line x1="74" y1="104" x2="74" y2="118" stroke="var(--border-strong)" stroke-width="0.9" />
+          <line x1="134" y1="104" x2="134" y2="118" stroke="var(--border-strong)" stroke-width="0.9" />
+          <line x1="162" y1="94" x2="162" y2="108" stroke="var(--border-strong)" stroke-width="0.9" />
+          <line x1="186" y1="86" x2="212" y2="86" stroke="var(--text-muted)" stroke-width="1" />
+
+          {/* Layer 1 (Top): ELF Header wafer + folded corner */}
+          <polygon points="22,38 104,10 168,32 168,44 104,66" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1" />
+          <polygon points="168,32 156,38 168,44" fill="var(--copper-soft)" stroke="var(--text-primary)" stroke-width="0.9" />
+          <line x1="172" y1="38" x2="212" y2="38" stroke="var(--copper)" stroke-width="1" />
+          <circle cx="172" cy="38" r="2.2" fill="var(--text-primary)" />
+        </svg>
+
+        <div class="font-mono space-y-3.5 text-[11px] leading-tight">
+          <div class="space-y-2.5">
+            <div class="text-[var(--text-primary)] group-hover:text-[var(--copper)] transition-colors">ELF Header</div>
+            <div class="text-[var(--text-secondary)]">PE Header</div>
+            <div class="text-[var(--text-secondary)]">WASM Header</div>
+          </div>
+          <div class="pt-2 border-t border-[var(--border-subtle)] text-[10px] text-[var(--text-muted)] space-y-0.5 leading-snug">
+            <div class="text-[var(--text-secondary)]">0x00: 7f 45 4c 46</div>
+            <div>push rbp</div>
+            <div>mov rbp, rsp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 font-mono text-[11px] border-t border-[var(--border-subtle)] pt-3">
+      <span class="text-[var(--text-muted)]">ELF · PE · Mach-O · WASM</span>
+      <a href={localizePath('/inspect/elf-pe-binary', locale)} class="text-[var(--copper)] hover:text-[var(--text-primary)] transition-colors">
+        {isTr ? 'İNCELEYİCİ →' : 'INSPECTOR →'}
+      </a>
+    </div>
+  </article>
+
+  {/* 02 / PCAP & NETWORK FORENSICS */}
+  <article id="network" class="group py-10 lg:px-8 flex flex-col justify-between gap-6">
+    <div class="space-y-5">
+      <div class="font-mono text-xs tracking-wider uppercase flex items-center gap-2">
+        <span class="text-[var(--accent)] font-bold">02</span>
+        <span class="text-[var(--text-muted)]">/</span>
+        <span class="text-[var(--text-primary)] font-semibold">{isTr ? 'PCAP & AĞ ADLİ ANALİZİ' : 'PCAP & NETWORK FORENSICS'}</span>
+      </div>
+
+      <div class="flex flex-col justify-between min-h-[196px] gap-2">
+        <div class="flex items-center justify-between font-mono text-[11px]">
+          <span class="text-[var(--text-primary)] group-hover:text-[var(--copper)] transition-colors">TLS SNI / JA3</span>
+          <span class="text-[10px] text-[var(--text-muted)]">UDP:53 · TCP:443</span>
+        </div>
+
+        <svg viewBox="0 0 340 128" shape-rendering="geometricPrecision" class="w-full h-auto block" aria-hidden="true">
+          <defs>
+            <pattern id="hatch-02" width="6" height="6" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="var(--border)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <polyline points="86,8 128,8 158,48" fill="none" stroke="var(--text-muted)" stroke-width="0.9" />
+          <circle cx="158" cy="48" r="2.3" fill="var(--accent)" />
+
+          <path d="M4,80 L84,80 L118,112 L222,112 L256,80 L336,80 L336,124 L4,124 Z" fill="url(#hatch-02)" stroke="var(--border-strong)" stroke-width="0.9" />
+          <polyline points="4,36 90,36 126,72 214,72 250,36 336,36" fill="none" stroke="var(--copper)" stroke-width="1.2" />
+          <polyline points="4,50 84,50 120,86 220,86 256,50 336,50" fill="none" stroke="var(--text-primary)" stroke-opacity="0.72" stroke-width="1" />
+          <polyline points="4,64 78,64 114,98 226,98 262,64 336,64" fill="none" stroke="var(--accent)" stroke-width="1.1" />
+
+          <rect x="104" y="24" width="7" height="92" fill="var(--bg-surface)" stroke="var(--text-secondary)" stroke-width="0.9" />
+          <rect x="229" y="24" width="7" height="92" fill="var(--bg-surface)" stroke="var(--text-secondary)" stroke-width="0.9" />
+          <rect x="34" y="32" width="7" height="7" fill="var(--bg-canvas)" stroke="var(--copper)" stroke-width="1" />
+          <rect x="56" y="46" width="7" height="7" fill="var(--bg-canvas)" stroke="var(--text-primary)" stroke-width="1" />
+          <rect x="284" y="32" width="7" height="7" fill="var(--bg-canvas)" stroke="var(--accent)" stroke-width="1" />
+        </svg>
+
+        <div class="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted)]">
+          <span>DNS QNAME</span>
+          <span>JA3 MD5 FINGERPRINT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 font-mono text-[11px] border-t border-[var(--border-subtle)] pt-3">
+      <span class="text-[var(--text-muted)]">PCAP · PCAPNG · TLS SNI</span>
+      <a href={localizePath('/inspect/pcap-viewer', locale)} class="text-[var(--copper)] hover:text-[var(--text-primary)] transition-colors">
+        {isTr ? 'AĞ ÇÖZÜMLEYİCİ →' : 'PCAP VIEWER →'}
+      </a>
+    </div>
+  </article>
+
+  {/* 03 / ISOLATED SANDBOX */}
+  <article id="sandbox" class="group py-10 lg:pl-8 flex flex-col justify-between gap-6">
+    <div class="space-y-5">
+      <div class="font-mono text-xs tracking-wider uppercase flex items-center gap-2">
+        <span class="text-[var(--accent)] font-bold">03</span>
+        <span class="text-[var(--text-muted)]">/</span>
+        <span class="text-[var(--text-primary)] font-semibold">{isTr ? 'İZOLE SANDBOX' : 'ISOLATED SANDBOX'}</span>
+      </div>
+
+      <div class="flex flex-col justify-between min-h-[196px] gap-2">
+        <div class="flex items-center justify-between gap-2 font-mono">
+          <span class="text-[11px] text-[var(--text-primary)]">Seccomp/Landlock</span>
+          <span class="px-2 py-0.5 border border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-fg)] transition-colors text-[10px] font-bold tracking-wider">
+            LANDLOCK // SECCOMP
+          </span>
+        </div>
+
+        <svg viewBox="0 0 320 120" shape-rendering="geometricPrecision" class="w-full h-auto block" aria-hidden="true">
+          <defs>
+            <pattern id="hatch-03" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="5" stroke="var(--border-strong)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <polygon points="74,34 156,6 238,34 156,62" fill="none" stroke="var(--text-secondary)" stroke-width="1" />
+          <polygon points="74,34 156,62 156,114 74,86" fill="var(--bg-surface)" fill-opacity="0.65" stroke="var(--text-muted)" stroke-width="0.9" />
+          <polygon points="156,62 238,34 238,86 156,114" fill="var(--bg-surface)" fill-opacity="0.65" stroke="var(--text-muted)" stroke-width="0.9" />
+
+          <polygon points="108,44 156,28 204,44 156,60" fill="var(--bg-surface)" />
+          <polygon points="108,44 156,28 204,44 156,60" fill="url(#hatch-03)" stroke="var(--copper)" stroke-width="1" />
+          <polygon points="108,44 156,60 156,92 108,76" fill="var(--bg-canvas)" stroke="var(--accent)" stroke-width="1" />
+          <polygon points="156,60 204,44 204,76 156,92" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1" />
+        </svg>
+
+        <div class="flex items-center justify-between gap-2 font-mono text-[10px]">
+          <span class="text-[var(--text-secondary)]">CoW Upperdir</span>
+          <span class="text-[var(--copper)]">clone3 · sandbox.toml</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 font-mono text-[11px] border-t border-[var(--border-subtle)] pt-3">
+      <span class="text-[var(--text-muted)]">rust-sandbox · 128MB / 5s</span>
+      <a href={localizePath('/sandbox/detonate', locale)} class="text-[var(--accent)] hover:text-[var(--text-primary)] transition-colors">
+        {isTr ? 'SANDBOX TERMİNALİ →' : 'LAUNCH SANDBOX →'}
+      </a>
+    </div>
+  </article>
+</div>

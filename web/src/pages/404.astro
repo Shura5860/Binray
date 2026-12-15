@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TOOLS } from '../i18n/tools';
+---
+
+<BaseLayout
+  title="404 // Specimen Not Found — Binray"
+  description="The requested Binray inspection module or endpoint does not exist."
+  locale="en"
+  currentPath="/404"
+  noindex
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-8 pt-36 pb-20 space-y-8">
+    <div class="space-y-3 border-b border-[var(--border)] pb-8">
+      <div class="font-mono text-xs tracking-widest uppercase text-[var(--accent)]">
+        ERR_404 // SPECIMEN NOT FOUND
+      </div>
+      <h1 class="font-display text-5xl sm:text-7xl uppercase tracking-tight text-[var(--text-primary)]">
+        ROUTE MISSING IN MEMORY
+      </h1>
+      <p class="font-mono text-xs text-[var(--text-secondary)] max-w-xl leading-relaxed">
+        The offset you requested does not map to a valid Binray module. Return to the main pipeline or jump directly to an inspector below.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs">
+        <a href="/" class="px-4 py-2 rounded-full bg-[var(--text-primary)] text-[var(--bg-canvas)] hover:bg-[var(--copper)] transition-colors">
+          Return Home →
+        </a>
+        <button type="button" data-cmdk-trigger class="px-4 py-2 rounded-full border border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">
+          Open Command Menu (⌘K)
+        </button>
+      </div>
+    </div>
+
+    <div class="divide-y divide-[var(--border)] font-mono text-xs">
+      {TOOLS.map((t, i) => (
+        <a href={t.path} class="py-3 flex items-center justify-between gap-4 hover:text-[var(--copper)] transition-colors">
+          <span>
+            <span class="text-[var(--accent)] mr-3">0{i + 1}</span>
+            <span class="text-[var(--text-primary)]">{t.title.en}</span>
+          </span>
+          <span class="text-[var(--text-muted)]">{t.shortLabel} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

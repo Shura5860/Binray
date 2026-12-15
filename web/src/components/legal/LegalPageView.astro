@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { localizePath } from '../../i18n/tools';
+import type { Locale } from '../../i18n/types';
+
+interface Section {
+  heading: string;
+  body: string[];
+}
+
+interface Props {
+  kind: 'privacy' | 'terms';
+  locale: Locale;
+}
+
+const { kind, locale } = Astro.props;
+const isTr = locale === 'tr';
+const currentPath = kind === 'privacy' ? '/privacy' : '/terms';
+
+const content: Record<'privacy' | 'terms', Record<Locale, { title: string; lead: string; sections: Section[] }>> = {
+  privacy: {
+    en: {
+      title: 'Privacy & Zero-Upload Architecture',
+      lead: 'How Layer 1 static WASM inspection and Layer 2 ephemeral Linux detonation treat your files.',
+      sections: [
+        {
+          heading: '1. Layer 1 — Zero-Upload Client-Side WASM Engine',
+          body: [
+            'All inspectors under /inspect/* (ELF/PE/Mach-O/WASM, PCAP/PCAPNG, SQLite/Parquet, GGUF/Safetensors, PDF/ZIP/TAR) execute 100% locally inside a WebAssembly Web Worker in your browser.',
+            'Byte ranges read via File.slice() never leave your device and are never transmitted to Binray servers.',
+          ],
+        },
+        {
+          heading: '2. Layer 2 — Ephemeral Isolated Linux Sandbox (/sandbox/detonate)',
+          body: [
+            'Dynamic execution only happens when you explicitly submit a script in /sandbox/detonate. Submitted snippets run inside isolated Linux namespaces with OverlayFS copy-on-write and a 5-second hard limit.',
+            'Temporary execution workspaces are destroyed immediately after the autopsy report and sandbox.toml response are returned.',
+          ],
+        },
+        {
+          heading: '3. Local Storage, Bot Protection & Telemetry',
+          body: [
+            'We store only your light/dark theme preference in browser localStorage. Turnstile verification (when enabled) protects sandbox compute quotas.',
+            'If cookie-free aggregate analytics are enabled, zero personal identifiers or file contents are logged.',
+          ],
+        },
+      ],
+    },
+    tr: {
+      title: 'Gizlilik ve Sıfır Yükleme Mimarisi',
+      lead: 'Katman 1 statik WASM incelemesi ve Katman 2 geçici Linux sandbox çalıştırmasının veri işleme sınırları.',
+      sections: [
+        {
+          heading: '1. Katman 1 — Sunucusuz Tarayıcı İçi WASM Motoru',
+          body: [
+            '/inspect/* altındaki tüm inceleyiciler (ELF/PE/Mach-O/WASM, PCAP/PCAPNG, SQLite/Parquet, GGUF/Safetensors, PDF/ZIP/TAR) tamamen tarayıcınızdaki yerel WebAssembly Web Worker içinde çalışır.',
+            'File.slice() ile okunan dosya baytları cihazınızdan çıkmaz ve Binray sunucularına iletilmez.',
+          ],
+        },
+        {
+          heading: '2. Katman 2 — Geçici İzole Linux Sandbox (/sandbox/detonate)',
+          body: [
+            'Dinamik çalıştırma yalnızca /sandbox/detonate sayfasında açıkça çalıştırma başlattığınızda gerçekleşir. Gönderilen betikler Linux namespaces, Landlock/Seccomp ve OverlayFS CoW içinde en fazla 5 saniye çalıştırılır.',
+            'Çalışma dizini otopsi raporu ve sandbox.toml üretildikten hemen sonra kalıcı olarak silinir.',
+          ],
+        },
+        {
+          heading: '3. Yerel Depolama, Bot Koruması ve Ölçüm',
+          body: [
+            'Tarayıcı localStorage alanında yalnızca açık/koyu tema tercihiniz saklanır. Turnstile doğrulaması yalnızca sandbox işlem kotasını korur.',
+            'Çerezsiz toplu ziyaret istatistikleri etkinleştirildiğinde kişisel veri veya dosya içeriği kaydedilmez.',
+          ],
+        },
+      ],
+    },
+  },
+  terms: {
+    en: {
+      title: 'Terms of Use & Acceptable Detonation Policy',
+      lead: 'Rules governing static browser inspection and isolated Linux sandbox compute usage.',
+      sections: [
+        {
+          heading: '1. Authorized Security & Engineering Research Only',
+          body: [
+            'Binray is designed for malware triage, binary reverse engineering, network forensics, data inspection, and generating least-privilege rust-sandbox profiles.',
+            'Do not use Layer 2 detonation to launch outbound attacks, crypto-mining, or abuse against third-party infrastructure.',
+          ],
+        },
+        {
+          heading: '2. Fail-Closed Sandbox Quotas',
+          body: [
+            'Dynamic executions are strictly capped (5s wall time, 128 MB RAM, 64 KB script size, rate-limited per IP). Automated scraping or quota bypass attempts may be blocked.',
+          ],
+        },
+        {
+          heading: '3. No Warranty',
+          body: [
+            'Static and dynamic autopsy findings assist human analysts and are provided as-is without warranty. Always validate untrusted artifacts before production deployment.',
+          ],
+        },
+      ],
+    },
+    tr: {
+      title: 'Kullanım Koşulları ve Sandbox Politikası',
+      lead: 'Tarayıcı içi statik inceleme ve izole Linux sandbox kullanım kuralları.',
+      sections: [
+        {
+          heading: '1. Yalnızca Yetkili Güvenlik ve Mühendislik Analizi',
+          body: [
+            'Binray; ikili dosya analizi, ağ adli bilişimi, veri/model incelemesi ve rust-sandbox için en az yetkili sandbox.toml profilleri üretmek amacıyla sunulur.',
+            'Katman 2 sandbox ortamı üçüncü taraf sistemlere saldırı, tarama veya kripto madenciliği amacıyla kullanılamaz.',
+          ],
+        },
+        {
+          heading: '2. Güvenli Çalıştırma Sınırları',
+          body: [
+            'Dinamik çalıştırmalar kesin kaynak kotalarına tabidir (5 sn süre, 128 MB bellek, 64 KB betik ve IP hız sınırı). Kotaları aşmaya yönelik otomatik istekler engellenebilir.',
+          ],
+        },
+        {
+          heading: '3. Garanti Reddi',
+          body: [
+            'Üretilen statik ve dinamik bulgular analistlere yardımcı olmak amacıyla olduğu gibi sunulur; üretim ortamına almadan önce bulgular bağımsız olarak doğrulanmalıdır.',
+          ],
+        },
+      ],
+    },
+  },
+};
+
+const doc = content[kind][locale];
+---
+
+<BaseLayout title={`${doc.title} — Binray`} description={doc.lead} locale={locale} currentPath={currentPath}>
+  <section class="max-w-4xl mx-auto px-4 sm:px-8 pt-32 pb-20 space-y-8">
+    <header class="border-b border-[var(--border)] pb-5 space-y-2">
+      <div class="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
+        {kind === 'privacy' ? 'DOC // PRIVACY' : 'DOC // TERMS'}
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl uppercase tracking-tight text-[var(--text-primary)]">
+        {doc.title}
+      </h1>
+      <p class="font-mono text-xs text-[var(--text-secondary)] leading-relaxed">{doc.lead}</p>
+    </header>
+
+    <div class="divide-y divide-[var(--border)]">
+      {doc.sections.map((sec) => (
+        <article class="py-6 space-y-2.5">
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--copper)]">
+            {sec.heading}
+          </h2>
+          {sec.body.map((p) => (
+            <p class="font-mono text-xs text-[var(--text-secondary)] leading-relaxed">{p}</p>
+          ))}
+        </article>
+      ))}
+    </div>
+
+    <div class="border-t border-[var(--border)] pt-6 font-mono text-xs">
+      <a href={localizePath('/', locale)} class="text-[var(--copper)] hover:text-[var(--text-primary)] transition-colors">
+        ← {isTr ? 'Ana Otopsi Hattına Dön' : 'Back to Pipeline'}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

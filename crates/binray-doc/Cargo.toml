@@ -1,0 +1,10 @@
+[package]
+name = "binray-doc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+binray-core = { path = "../binray-core" }
+serde.workspace = true
+serde_json.workspace = true

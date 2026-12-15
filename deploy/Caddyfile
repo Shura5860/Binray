@@ -1,0 +1,28 @@
+api.binray.dev {
+    encode zstd gzip
+
+    request_body {
+        max_size 512KB
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+        Cache-Control "no-store"
+        -Server
+    }
+
+    @sandbox path /health /api/v1/*
+    handle @sandbox {
+        reverse_proxy 127.0.0.1:8080 {
+            header_up -CF-Connecting-IP
+            header_up -X-Forwarded-For
+            header_up X-Real-IP {remote_host}
+        }
+    }
+
+    handle {
+        respond "Not Found" 404
+    }
+}

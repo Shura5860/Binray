@@ -1,0 +1,144 @@
+---
+import BrandMark from './BrandMark.astro';
+import { localizePath } from '../../i18n/tools';
+import type { Locale } from '../../i18n/types';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const altLocale: Locale = locale === 'en' ? 'tr' : 'en';
+const altPath = localizePath(currentPath, altLocale);
+const home = localizePath('/', locale);
+
+const navItems =
+  locale === 'tr'
+    ? [
+        { label: 'Motor', href: home, active: currentPath === '/' },
+        { label: 'Örnekler', href: `${home}#specimens`, active: false },
+        {
+          label: 'Anatomi',
+          href: localizePath('/inspect/elf-pe-binary', locale),
+          active: currentPath.startsWith('/inspect/') && currentPath !== '/inspect/pcap-viewer',
+        },
+        { label: 'Ağ', href: localizePath('/inspect/pcap-viewer', locale), active: currentPath === '/inspect/pcap-viewer' },
+        { label: 'Sandbox', href: localizePath('/sandbox/detonate', locale), active: currentPath === '/sandbox/detonate' },
+      ]
+    : [
+        { label: 'Engine', href: home, active: currentPath === '/' },
+        { label: 'Specimens', href: `${home}#specimens`, active: false },
+        {
+          label: 'Anatomy',
+          href: localizePath('/inspect/elf-pe-binary', locale),
+          active: currentPath.startsWith('/inspect/') && currentPath !== '/inspect/pcap-viewer',
+        },
+        { label: 'Network', href: localizePath('/inspect/pcap-viewer', locale), active: currentPath === '/inspect/pcap-viewer' },
+        { label: 'Sandbox', href: localizePath('/sandbox/detonate', locale), active: currentPath === '/sandbox/detonate' },
+      ];
+---
+
+<header class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-7xl">
+  <div class="rounded-full bg-gradient-to-b from-[#20201e]/95 to-[#141413]/95 backdrop-blur-xl border border-[#3A3A38] shadow-[inset_0_1px_0_rgba(237,234,228,0.12),0_16px_40px_rgba(0,0,0,0.55)] px-3 sm:px-5 py-2 flex items-center justify-between gap-2 sm:gap-4 text-[#EDEAE4]">
+    <a href={home} class="inline-flex items-center gap-3 whitespace-nowrap shrink-0 group">
+      <span class="p-1.5 rounded-full bg-[#121211] border border-[#2d2d2a] group-hover:border-[#C87D55]/70 transition-colors">
+        <BrandMark size={36} inverted={false} />
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-xl sm:text-[22px] tracking-[0.08em] text-[#EDEAE4]">BINRAY</span>
+        <span class="font-mono text-[9.5px] tracking-[0.16em] text-[#A8A59E] mt-0.5">
+          AUTOPSY <span class="text-[#C87D55]">//</span> v0.3
+        </span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-0.5 rounded-full bg-[#121211]/85 border border-[#262624] p-1">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'px-3.5 py-1.5 rounded-full text-xs font-mono tracking-wider uppercase transition-colors whitespace-nowrap',
+              item.active
+                ? 'bg-[#242422] text-[#EDEAE4] border border-[#3A3A38]'
+                : 'text-[#A8A59E] hover:text-[#EDEAE4] hover:bg-[#1f1f1d] border border-transparent',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        type="button"
+        data-cmdk-trigger
+        title="Command Palette"
+        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#121211] border border-[#2d2d2a] text-xs font-mono text-[#A8A59E] hover:text-[#EDEAE4] hover:border-[#C87D55] cursor-pointer transition-colors"
+      >
+        <span>⌘K</span>
+      </button>
+
+      <a
+        href={altPath}
+        class="hidden sm:inline-block px-2.5 py-1.5 text-xs font-mono uppercase text-[#A8A59E] hover:text-[#EDEAE4] transition-colors"
+      >
+        {altLocale}
+      </a>
+
+      <a
+        href={localizePath('/sandbox/detonate', locale)}
+        class="rounded-full bg-[#EDEAE4] text-[#121211] hover:bg-[#C87D55] px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-mono font-semibold tracking-wider transition-colors whitespace-nowrap"
+      >
+        {locale === 'tr' ? <><span class="hidden sm:inline">Terminali Aç</span><span class="sm:hidden">Terminal</span> →</> : <><span class="hidden sm:inline">Launch </span>Terminal →</>}
+      </a>
+
+      <button
+        type="button"
+        data-mobile-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label={locale === 'tr' ? 'Menüyü aç' : 'Toggle menu'}
+        class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#121211] border border-[#3A3A38] text-[#EDEAE4] hover:border-[#C87D55] cursor-pointer"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+          <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav-panel"
+    aria-label="Mobile Navigation"
+    class="hidden lg:hidden mt-2 rounded-2xl bg-[#181817]/95 backdrop-blur-xl border border-[#3A3A38] p-3 space-y-1 text-[#EDEAE4]"
+  >
+    {
+      navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'block px-3.5 py-2.5 rounded-lg font-mono text-xs uppercase tracking-wider transition-colors',
+            item.active ? 'bg-[#242422] text-[#EDEAE4] border border-[#3A3A38]' : 'text-[#A8A59E] hover:bg-[#222220] hover:text-[#EDEAE4]',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <div class="pt-2 mt-2 border-t border-[#262624] flex items-center justify-between gap-2 px-1">
+      <button
+        type="button"
+        data-cmdk-trigger
+        class="px-3 py-1.5 rounded-full bg-[#121211] border border-[#3A3A38] font-mono text-xs text-[#A8A59E] hover:text-[#EDEAE4] cursor-pointer"
+      >
+        ⌘K {locale === 'tr' ? 'Komutlar' : 'Command'}
+      </button>
+      <a href={altPath} class="px-3 py-1.5 rounded-full border border-[#3A3A38] font-mono text-xs uppercase text-[#A8A59E] hover:text-[#EDEAE4]">
+        {locale === 'en' ? 'Türkçe (TR)' : 'English (EN)'}
+      </a>
+    </div>
+  </nav>
+</header>

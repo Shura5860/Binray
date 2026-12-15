@@ -1,0 +1,16 @@
+---
+import ForensicsRowOne from './ForensicsRowOne.astro';
+import ForensicsRowTwo from './ForensicsRowTwo.astro';
+import type { Locale } from '../../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="border-t border-[var(--border)]">
+  <ForensicsRowOne locale={locale} />
+  <ForensicsRowTwo locale={locale} />
+</section>

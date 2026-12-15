@@ -1,0 +1,13 @@
+{
+  "name": "Binray — File & Security Autopsy Lab",
+  "short_name": "Binray",
+  "description": "Zero-upload WASM binary, PCAP, database, GGUF model, PDF inspector and isolated Linux sandbox.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121211",
+  "theme_color": "#121211",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

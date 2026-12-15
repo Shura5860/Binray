@@ -1,0 +1,128 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/global.css';
+
+import NavigationIsland from '../components/shell/NavigationIsland.astro';
+import { CommandPalette } from '../components/shell/CommandPalette';
+import { en } from '../i18n/en';
+import { tr } from '../i18n/tr';
+import { localizePath } from '../i18n/tools';
+import type { Locale } from '../i18n/types';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  currentPath: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
+}
+
+const { title, description, locale, currentPath, jsonLd, noindex = false } = Astro.props;
+const dict = locale === 'tr' ? tr : en;
+const siteOrigin = Astro.site ?? new URL('https://binray.dev');
+const canonicalUrl = new URL(localizePath(currentPath, locale), siteOrigin);
+const enUrl = new URL(localizePath(currentPath, 'en'), siteOrigin);
+const trUrl = new URL(localizePath(currentPath, 'tr'), siteOrigin);
+const ogImageUrl = new URL('/og-image.png', siteOrigin).href;
+const ldItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121211" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href={canonicalUrl.href} />
+    <link rel="alternate" hreflang="en" href={enUrl.href} />
+    <link rel="alternate" hreflang="tr" href={trUrl.href} />
+    <link rel="alternate" hreflang="x-default" href={enUrl.href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Binray" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={locale === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet" />
+    {ldItems.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item).replace(/</g, '\\u003c')} />)}
+    <script is:inline src="/scripts/theme-init.js"></script>
+  </head>
+  <body class="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)] obsidian-paper flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 px-3 py-1.5 bg-[var(--accent)] text-[var(--accent-fg)] font-mono text-xs"
+    >
+      {locale === 'tr' ? 'İçeriğe atla' : 'Skip to content'}
+    </a>
+
+    <NavigationIsland locale={locale} currentPath={currentPath} />
+
+    <main id="main-content" class="flex-1 w-full">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--border)] mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] text-[var(--text-muted)]">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="text-[var(--text-secondary)]">BINRAY // v0.3</span>
+          <span>{dict.footerZeroUpload}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+          <a href={localizePath('/privacy', locale)} class="hover:text-[var(--text-primary)] transition-colors">
+            {locale === 'tr' ? 'Gizlilik' : 'Privacy'}
+          </a>
+          <a href={localizePath('/terms', locale)} class="hover:text-[var(--text-primary)] transition-colors">
+            {locale === 'tr' ? 'Koşullar' : 'Terms'}
+          </a>
+          <a href="/.well-known/security.txt" class="hover:text-[var(--text-primary)] transition-colors">
+            security.txt
+          </a>
+          <button
+            type="button"
+            data-theme-toggle
+            data-light={dict.themeLight}
+            data-dark={dict.themeDark}
+            class="hover:text-[var(--text-primary)] cursor-pointer transition-colors"
+          >
+            {dict.themeLight}
+          </button>
+          <a
+            href="https://github.com/Shura5860/rust-sandbox"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[var(--copper)] transition-colors"
+          >
+            {dict.footerPoweredBy}
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <CommandPalette client:load locale={locale} currentPath={currentPath} />
+
+    {cfBeaconToken && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfBeaconToken })} />
+    )}
+
+    <script is:inline defer src="/scripts/shell-init.js"></script>
+  </body>
+</html>

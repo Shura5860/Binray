@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SandboxWorkspace } from './SandboxWorkspace';
+import { en } from '../../i18n/en';
+import { tr } from '../../i18n/tr';
+import { TOOL_FAQS } from '../../i18n/toolFaqs';
+import { TOOLS } from '../../i18n/tools';
+import type { Locale } from '../../i18n/types';
+import { buildToolJsonLd } from '../../lib/seoJsonLd';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = locale === 'tr' ? tr : en;
+const tool = TOOLS.find((t) => t.id === 'detonate')!;
+const faqs = TOOL_FAQS.detonate[locale];
+const jsonLd = buildToolJsonLd(tool, locale, faqs);
+
+const layers: Record<Locale, string[]> = {
+  en: [
+    'Linux namespaces (USER, PID, MOUNT, IPC, UTS, NET) with PivotRoot and minimal temporary rootfs.',
+    'OverlayFS copy-on-write (--cow) capturing added, modified, and removed file paths and sizes.',
+    'Landlock LSM filesystem rules + Seccomp BPF syscall allowlist/supervision.',
+    'Cgroups v2 hard memory cap (128 MB), PID limit, and wall-clock kill timeout (5 s).',
+    'Selectable strict-offline or transparent-tap sinkhole capturing DNS queries & TLS ClientHello SNI.',
+  ],
+  tr: [
+    'PivotRoot ve en küçük geçici rootfs ile Linux ad alanları (USER, PID, MOUNT, IPC, UTS, NET).',
+    'Eklenen, değiştirilen ve silinen dosya yollarını yakalayan OverlayFS CoW (--cow) fark izleme.',
+    'Landlock LSM dosya sistemi kuralları ve Seccomp BPF syscall denetimi.',
+    'Cgroups v2 bellek sınırı (128 MB), PID kotası ve kesin çalışma süresi sınırı (5 sn).',
+    'DNS sorgularını ve TLS ClientHello SNI hedeflerini kaydeden strict-offline veya transparent-tap modu.',
+  ],
+};
+---
+
+<BaseLayout
+  title={`${tool.title[locale]} — Binray`}
+  description={tool.summary[locale]}
+  locale={locale}
+  currentPath={tool.path}
+  jsonLd={jsonLd}
+>
+  <section class="max-w-7xl mx-auto px-4 sm:px-8 pt-32 pb-16 space-y-6">
+    <header class="border-b border-[var(--border)] pb-4">
+      <h1 class="font-display font-bold uppercase text-3xl sm:text-4xl tracking-tight text-[var(--text-primary)]">
+        {tool.title[locale]}
+      </h1>
+      <p class="font-mono text-xs text-[var(--text-secondary)] mt-2 max-w-3xl">{tool.summary[locale]}</p>
+    </header>
+
+    <SandboxWorkspace client:load locale={locale} />
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 border-t border-[var(--border)] pt-6">
+      <div class="lg:col-span-2 space-y-2.5">
+        <h2 class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+          {dict.techReference}
+        </h2>
+        <ul class="space-y-1.5 font-mono text-xs text-[var(--text-secondary)] list-disc pl-4 leading-relaxed">
+          {layers[locale].map((line) => <li>{line}</li>)}
+        </ul>
+      </div>
+
+      <div class="space-y-2.5 text-xs">
+        <h2 class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+          {dict.whatItInspects}
+        </h2>
+        <dl class="divide-y divide-[var(--border)]">
+          <div class="py-2 first:pt-0">
+            <dt class="font-mono text-[11px] text-[var(--text-muted)]">{locale === 'tr' ? 'Motor' : 'Engine'}</dt>
+            <dd class="font-mono text-[var(--text-primary)] mt-0.5">rust-sandbox (rsb) + rsb-net</dd>
+          </div>
+          <div class="py-2">
+            <dt class="font-mono text-[11px] text-[var(--text-muted)]">{locale === 'tr' ? 'Güvenli Varsayılanlar' : 'Fail-Closed Defaults'}</dt>
+            <dd class="font-mono text-[var(--text-primary)] mt-0.5">{locale === 'tr' ? '5 sn sınır · 128 MB RAM · 64 KB betik' : '5s timeout · 128 MB RAM · 64 KB script'}</dd>
+          </div>
+          <div class="py-2 last:pb-0">
+            <dt class="font-mono text-[11px] text-[var(--text-muted)]">{locale === 'tr' ? 'Çıktılar' : 'Artifacts'}</dt>
+            <dd class="font-mono text-[var(--text-primary)] mt-0.5">Autopsy JSON + sandbox.toml</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="border-t border-[var(--border)] pt-6 space-y-3">
+      <h2 class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+        {locale === 'tr' ? 'Sık Sorulan Teknik Sorular' : 'Technical FAQ'}
+      </h2>
+      <div class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        {faqs.map((item) => (
+          <details class="py-3 group">
+            <summary class="font-mono text-xs text-[var(--text-primary)] cursor-pointer list-none flex items-center justify-between gap-4 hover:text-[var(--copper)] transition-colors">
+              <span>{item.q}</span>
+              <span class="text-[var(--text-muted)] group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="font-mono text-xs text-[var(--text-secondary)] mt-2 leading-relaxed max-w-4xl">
+              {item.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

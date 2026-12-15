@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ForensicsTriptych from './landing/ForensicsTriptych.astro';
+import { PipelineHero } from './landing/PipelineHero';
+import SpecimenIndex from './landing/SpecimenIndex.astro';
+import { en } from '../i18n/en';
+import { tr } from '../i18n/tr';
+import type { Locale } from '../i18n/types';
+import { buildHomeJsonLd } from '../lib/seoJsonLd';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = locale === 'tr' ? tr : en;
+const jsonLd = buildHomeJsonLd(locale, dict.homeLead);
+---
+
+<BaseLayout title={dict.homeTitle} description={dict.homeLead} locale={locale} currentPath="/" jsonLd={jsonLd}>
+  <PipelineHero client:load locale={locale} />
+  <ForensicsTriptych locale={locale} />
+  <SpecimenIndex locale={locale} />
+</BaseLayout>

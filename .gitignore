@@ -1,0 +1,12 @@
+/target
+pkg/
+node_modules/
+dist/
+.DS_Store
+samples/generated/
+web/node_modules/
+web/dist/
+web/.astro/
+web/public/wasm/
+web/src/wasm/
+web/public/samples/

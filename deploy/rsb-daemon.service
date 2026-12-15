@@ -1,0 +1,26 @@
+[Unit]
+Description=rust-sandbox (rsb) Daemon for Binray Dynamic Autopsy
+After=local-fs.target
+
+[Service]
+Type=simple
+Group=rsb
+UMask=0007
+ExecStart=/usr/local/bin/rsb daemon --socket /run/rsb/rsb.sock --workers 4
+Restart=always
+RestartSec=2
+
+# Delegated cgroups v2 subtree so rsb can enforce per-sandbox RAM/CPU/PID limits
+Delegate=yes
+RuntimeDirectory=rsb
+RuntimeDirectoryMode=0750
+
+# Host hardening
+NoNewPrivileges=no
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target
