@@ -95,7 +95,7 @@ export function PipelineHero({ locale }: { locale: Locale }) {
       <GlobalDropOverlay label={dict.dropAnywhere} onFile={handleFile} />
 
       <div className="text-center font-mono text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-[var(--text-secondary)] mb-2">
-        {locale === 'tr' ? 'SIFIR YÜKLEMELİ VERİ AKIŞ HATTI' : 'ZERO-UPLOAD DATA FLOW PIPELINE'}
+        {locale === 'tr' ? 'KATMAN 1: YEREL WASM (SIFIR YÜKLEME) · KATMAN 2: İZOLE SANDBOX' : 'LAYER 1: LOCAL WASM (ZERO-UPLOAD) · LAYER 2: ISOLATED SANDBOX'}
       </div>
 
       <h1 className="font-display font-normal uppercase text-center select-none text-[var(--text-primary)] leading-[0.82] tracking-[0.01em] text-[clamp(2.55rem,12.4vw,12.2rem)] whitespace-nowrap">
@@ -134,7 +134,7 @@ export function PipelineHero({ locale }: { locale: Locale }) {
 
           {/* Left dock active filename readout & sub-note */}
           <div className="pointer-events-none absolute bottom-[-14px] left-[16%] -translate-x-1/2 font-mono text-[9.5px] text-[var(--text-muted)] whitespace-nowrap antialiased">
-            {locale === 'tr' ? 'Bulut çıkışı yok · tarayıcı belleği' : 'No cloud egress · local browser memory'} ·{' '}
+            {locale === 'tr' ? 'Katman 1: yerel · buluta veri gönderilmez' : 'Layer 1: local · zero cloud upload'} ·{' '}
             <span className="text-[var(--copper)]">{activeFile}</span>
           </div>
 

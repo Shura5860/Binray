@@ -91,10 +91,18 @@ const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
             {locale === 'tr' ? 'Gizlilik' : 'Privacy'}
           </a>
           <a href={localizePath('/terms', locale)} class="hover:text-[var(--text-primary)] transition-colors">
-            {locale === 'tr' ? 'Koşullar' : 'Terms'}
+            {locale === 'tr' ? 'Kullanım Koşulları' : 'Terms'}
           </a>
           <a href="/.well-known/security.txt" class="hover:text-[var(--text-primary)] transition-colors">
             security.txt
+          </a>
+          <a
+            href="https://github.com/Shura5860/Binray"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[var(--text-primary)] transition-colors"
+          >
+            GitHub
           </a>
           <button
             type="button"

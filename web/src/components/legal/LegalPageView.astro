@@ -20,55 +20,69 @@ const currentPath = kind === 'privacy' ? '/privacy' : '/terms';
 const content: Record<'privacy' | 'terms', Record<Locale, { title: string; lead: string; sections: Section[] }>> = {
   privacy: {
     en: {
-      title: 'Privacy & Zero-Upload Architecture',
-      lead: 'How Layer 1 static WASM inspection and Layer 2 ephemeral Linux detonation treat your files.',
+      title: 'Privacy & Two-Layer Architecture',
+      lead: 'Clear separation between Layer 1 local browser WASM inspection and Layer 2 opt-in Linux server detonation.',
       sections: [
         {
-          heading: '1. Layer 1 — Zero-Upload Client-Side WASM Engine',
+          heading: '1. Layer 1 — Zero-Upload Client-Side WASM Engine (/inspect/*)',
           body: [
-            'All inspectors under /inspect/* (ELF/PE/Mach-O/WASM, PCAP/PCAPNG, SQLite/Parquet, GGUF/Safetensors, PDF/ZIP/TAR) execute 100% locally inside a WebAssembly Web Worker in your browser.',
-            'Byte ranges read via File.slice() never leave your device and are never transmitted to Binray servers.',
+            'All static inspectors (ELF/PE/Mach-O/WASM, PCAP/PCAPNG, SQLite/Parquet, GGUF/Safetensors, PDF/ZIP/TAR) run 100% locally inside a browser Web Worker. Byte slices read via File.slice() never leave your device.',
+            'All /inspect/* routes enforce a dedicated CSP directive (connect-src \'self\') so you can verify zero outbound network requests in your browser DevTools Network tab.',
           ],
         },
         {
-          heading: '2. Layer 2 — Ephemeral Isolated Linux Sandbox (/sandbox/detonate)',
+          heading: '2. Layer 2 — Opt-In Isolated Linux Sandbox (/sandbox/detonate)',
           body: [
-            'Dynamic execution only happens when you explicitly submit a script in /sandbox/detonate. Submitted snippets run inside isolated Linux namespaces with OverlayFS copy-on-write and a 5-second hard limit.',
-            'Temporary execution workspaces are destroyed immediately after the autopsy report and sandbox.toml response are returned.',
+            'Unlike Layer 1 tools, running a script in /sandbox/detonate is strictly opt-in and transmits only the submitted script text to an isolated Linux sandbox server (clone3 namespaces, Landlock LSM, Seccomp-BPF, OverlayFS CoW, cgroups v2, network disabled by default, 5s / 128 MB caps).',
+            'Ephemeral CoW workspaces are destroyed immediately after the behavioral report and sandbox.toml response are returned.',
           ],
         },
         {
-          heading: '3. Local Storage, Bot Protection & Telemetry',
+          heading: '3. Local Storage, Analytics & Cookies',
           body: [
-            'We store only your light/dark theme preference in browser localStorage. Turnstile verification (when enabled) protects sandbox compute quotas.',
-            'If cookie-free aggregate analytics are enabled, zero personal identifiers or file contents are logged.',
+            'Binray stores only your light/dark theme preference under localStorage ("binray-theme") and sets zero advertising or tracking cookies.',
+            'Cloudflare edge delivery collects only standard aggregate HTTP edge counters; inspected local files never touch Cloudflare or any analytics provider.',
+          ],
+        },
+        {
+          heading: '4. Maintainer & Security Contact',
+          body: [
+            'Binray is open-source software maintained by Shura5860 (github.com/Shura5860/Binray).',
+            'For privacy questions or vulnerability disclosures, contact security@binray.dev or view /.well-known/security.txt.',
           ],
         },
       ],
     },
     tr: {
-      title: 'Gizlilik ve Sıfır Yükleme Mimarisi',
-      lead: 'Katman 1 statik WASM incelemesi ve Katman 2 geçici Linux sandbox çalıştırmasının veri işleme sınırları.',
+      title: 'Gizlilik ve İki Katmanlı Mimari',
+      lead: 'Katman 1 tarayıcı içi yerel WASM incelemesi ile isteğe bağlı Katman 2 Linux sandbox çalıştırması arasındaki kesin veri sınırı.',
       sections: [
         {
-          heading: '1. Katman 1 — Sunucusuz Tarayıcı İçi WASM Motoru',
+          heading: '1. Katman 1 — Sunucusuz Tarayıcı İçi WASM Motoru (/inspect/*)',
           body: [
-            '/inspect/* altındaki tüm inceleyiciler (ELF/PE/Mach-O/WASM, PCAP/PCAPNG, SQLite/Parquet, GGUF/Safetensors, PDF/ZIP/TAR) tamamen tarayıcınızdaki yerel WebAssembly Web Worker içinde çalışır.',
-            'File.slice() ile okunan dosya baytları cihazınızdan çıkmaz ve Binray sunucularına iletilmez.',
+            'Tüm statik inceleyiciler (ELF/PE/Mach-O/WASM, PCAP/PCAPNG, SQLite/Parquet, GGUF/Safetensors, PDF/ZIP/TAR) %100 yerel Web Worker içinde çalışır; File.slice() ile okunan dosya verisi cihazınızdan çıkmaz.',
+            '/inspect/* sayfaları tarayıcıda sıkı CSP kuralıyla (connect-src \'self\') sunulur; geliştirici araçlarının Ağ (Network) sekmesinden dışarıya tek bir istek gitmediğini kendiniz doğrulayabilirsiniz.',
           ],
         },
         {
-          heading: '2. Katman 2 — Geçici İzole Linux Sandbox (/sandbox/detonate)',
+          heading: '2. Katman 2 — İsteğe Bağlı İzole Linux Sandbox (/sandbox/detonate)',
           body: [
-            'Dinamik çalıştırma yalnızca /sandbox/detonate sayfasında açıkça çalıştırma başlattığınızda gerçekleşir. Gönderilen betikler Linux namespaces, Landlock/Seccomp ve OverlayFS CoW içinde en fazla 5 saniye çalıştırılır.',
-            'Çalışma dizini otopsi raporu ve sandbox.toml üretildikten hemen sonra kalıcı olarak silinir.',
+            'Katman 1 araçlarının aksine, /sandbox/detonate sayfasında bir betik çalıştırmayı açıkça seçtiğinizde yalnızca yazdığınız betik izole Linux sandbox sunucusuna gönderilir (clone3 ad alanları, Landlock LSM, Seccomp-BPF, OverlayFS CoW, cgroups v2, varsayılan kapalı ağ, 5 sn / 128 MB sınırları).',
+            'Geçici CoW çalışma dizini davranış raporu ve sandbox.toml döndürüldüğü anda kalıcı olarak silinir.',
           ],
         },
         {
-          heading: '3. Yerel Depolama, Bot Koruması ve Ölçüm',
+          heading: '3. Yerel Depolama, Çerezler ve Ölçüm',
           body: [
-            'Tarayıcı localStorage alanında yalnızca açık/koyu tema tercihiniz saklanır. Turnstile doğrulaması yalnızca sandbox işlem kotasını korur.',
-            'Çerezsiz toplu ziyaret istatistikleri etkinleştirildiğinde kişisel veri veya dosya içeriği kaydedilmez.',
+            'Tarayıcı localStorage alanında yalnızca açık/koyu tema tercihiniz ("binray-theme") tutulur; hiçbir reklam veya takip çerezi kullanılmaz.',
+            'Cloudflare kenar sunucularında yalnızca genel HTTP trafik sayaçları tutulur; yerel incelediğiniz dosyalar hiçbir sunucuya ulaşmaz.',
+          ],
+        },
+        {
+          heading: '4. Geliştirici ve İletişim',
+          body: [
+            'Binray, Shura5860 (github.com/Shura5860/Binray) tarafından geliştirilen açık kaynaklı bir güvenlik laboratuvarıdır.',
+            'Gizlilik soruları veya güvenlik bildirimleri için security@binray.dev adresine yazabilir veya /.well-known/security.txt dosyasını inceleyebilirsiniz.',
           ],
         },
       ],

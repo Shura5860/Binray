@@ -98,8 +98,11 @@ export function SandboxEditor({
         </Suspense>
       </div>
 
-      <div className="p-3 space-y-3 mt-auto">
+      <div className="p-3 space-y-2.5 mt-auto">
         {siteKey && <TurnstileWidget siteKey={siteKey} resetNonce={resetNonce} onToken={onToken} />}
+        <p className="font-mono text-[10px] text-[var(--text-muted)] leading-snug">
+          {dict.sandboxServerNotice}
+        </p>
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-mono text-[var(--text-muted)]">
             {stage === 'idle' ? dict.sandboxReadyLabel : stage}

@@ -64,6 +64,7 @@ export const en: UiDictionary = {
   sandboxPresetTap: 'transparent-tap (DNS/SNI Sinkhole)',
   sandboxLoadFile: 'Load script file',
   sandboxRunBtn: 'Run in rsb Sandbox',
+  sandboxServerNotice: 'Layer 2 opt-in: running sends this script to the isolated Linux sandbox server (deleted immediately after report).',
   sandboxCancelBtn: 'Cancel',
   sandboxRunning: 'Detonating in isolated Linux sandbox…',
   sandboxPhaseStarted: 'Sandbox allocated',

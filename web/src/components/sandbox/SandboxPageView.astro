@@ -20,18 +20,18 @@ const jsonLd = buildToolJsonLd(tool, locale, faqs);
 
 const layers: Record<Locale, string[]> = {
   en: [
-    'Linux namespaces (USER, PID, MOUNT, IPC, UTS, NET) with PivotRoot and minimal temporary rootfs.',
-    'OverlayFS copy-on-write (--cow) capturing added, modified, and removed file paths and sizes.',
-    'Landlock LSM filesystem rules + Seccomp BPF syscall allowlist/supervision.',
-    'Cgroups v2 hard memory cap (128 MB), PID limit, and wall-clock kill timeout (5 s).',
-    'Selectable strict-offline or transparent-tap sinkhole capturing DNS queries & TLS ClientHello SNI.',
+    'Opt-in server execution: unlike Layer 1 local WASM tools, running a script here sends the payload to an isolated Linux worker.',
+    'Linux namespaces (USER, PID, MOUNT, IPC, UTS, NET) on a dedicated ephemeral host kernel with PivotRoot and minimal temporary rootfs.',
+    'Network egress is disabled by default (CLONE_NEWNET + Seccomp socket filter); transparent-tap mode captures DNS/TLS SNI in a zero-egress sinkhole.',
+    'OverlayFS copy-on-write (--cow) capturing added, modified, and removed file paths; workspaces are wiped immediately after execution.',
+    'Landlock LSM filesystem rules, Seccomp-BPF syscall supervision, Cgroups v2 RAM cap (128 MB), 32 PID limit, and 5 s hard timeout.',
   ],
   tr: [
-    'PivotRoot ve en küçük geçici rootfs ile Linux ad alanları (USER, PID, MOUNT, IPC, UTS, NET).',
-    'Eklenen, değiştirilen ve silinen dosya yollarını yakalayan OverlayFS CoW (--cow) fark izleme.',
-    'Landlock LSM dosya sistemi kuralları ve Seccomp BPF syscall denetimi.',
-    'Cgroups v2 bellek sınırı (128 MB), PID kotası ve kesin çalışma süresi sınırı (5 sn).',
-    'DNS sorgularını ve TLS ClientHello SNI hedeflerini kaydeden strict-offline veya transparent-tap modu.',
+    'İsteğe bağlı sunucu çalıştırması: Katman 1 yerel WASM araçlarından farklı olarak, burada çalıştırılan betikler izole Linux sunucusuna gönderilir.',
+    'PivotRoot ve en küçük geçici rootfs ile ayrılmış geçici Linux çekirdek ad alanları (USER, PID, MOUNT, IPC, UTS, NET).',
+    'Ağ çıkışı varsayılan olarak kapalıdır (CLONE_NEWNET + Seccomp soket filtresi); transparent-tap modu DNS/TLS SNI hedeflerini dışarı çıkmadan sinkhole içinde kaydeder.',
+    'Eklenen, değişen ve silinen dosyaları izleyen OverlayFS CoW (--cow); geçici dizin çalıştırma biter bitmez silinir.',
+    'Landlock LSM dosya kuralları, Seccomp-BPF syscall denetimi, Cgroups v2 bellek sınırı (128 MB), 32 PID kotası ve 5 sn kesin zaman aşımı.',
   ],
 };
 ---

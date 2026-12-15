@@ -82,6 +82,7 @@ export interface UiDictionary {
   sandboxPresetTap: string;
   sandboxLoadFile: string;
   sandboxRunBtn: string;
+  sandboxServerNotice: string;
   sandboxCancelBtn: string;
   sandboxRunning: string;
   sandboxPhaseStarted: string;
