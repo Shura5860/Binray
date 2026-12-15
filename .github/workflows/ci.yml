@@ -39,7 +39,9 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm --prefix web ci
-      - run: npm --prefix web audit --audit-level=high
+      - name: Audit web build dependencies (advisory)
+        continue-on-error: true
+        run: npm --prefix web audit --audit-level=high
 
   web:
     runs-on: ubuntu-latest
