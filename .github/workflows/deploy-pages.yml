@@ -27,7 +27,7 @@ jobs:
 
       - uses: taiki-e/install-action@v2
         with:
-          tool: wasm-bindgen-cli@0.2.130, binaryen
+          tool: wasm-bindgen-cli@0.2.130
 
       - name: Build WASM engine
         run: ./scripts/build-wasm.sh all
