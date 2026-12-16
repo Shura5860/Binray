@@ -1,4 +1,5 @@
 ---
+import ModuleInfoPopover from './ModuleInfoPopover.astro';
 import { localizePath } from '../../i18n/tools';
 import type { Locale } from '../../i18n/types';
 
@@ -15,10 +16,13 @@ const isTr = locale === 'tr';
     {/* 04 / MODEL & VRAM TELEMETRY */}
     <article id="models" class="group py-10 lg:pr-8 flex flex-col justify-between gap-6">
       <div class="space-y-5">
-        <div class="font-mono text-xs tracking-wider uppercase flex items-center gap-2">
-          <span class="text-[var(--accent)] font-bold">04</span>
-          <span class="text-[var(--text-muted)]">/</span>
-          <span class="text-[var(--text-primary)] font-semibold">{isTr ? 'MODEL & VRAM TELEMETRİSİ' : 'MODEL & VRAM TELEMETRY'}</span>
+        <div class="font-mono text-xs tracking-wider uppercase flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[var(--accent)] font-bold">04</span>
+            <span class="text-[var(--text-muted)]">/</span>
+            <span class="text-[var(--text-primary)] font-semibold">{isTr ? 'MODEL & VRAM TELEMETRİSİ' : 'MODEL & VRAM TELEMETRY'}</span>
+          </div>
+          <ModuleInfoPopover id="04" locale={locale} />
         </div>
 
         <div class="flex flex-col justify-between min-h-[196px] gap-2">
@@ -84,10 +88,13 @@ const isTr = locale === 'tr';
     {/* 05 / DATA & STORAGE SCHEMAS */}
     <article id="data" class="group py-10 lg:px-8 flex flex-col justify-between gap-6">
       <div class="space-y-5">
-        <div class="font-mono text-xs tracking-wider uppercase flex items-center gap-2">
-          <span class="text-[var(--accent)] font-bold">05</span>
-          <span class="text-[var(--text-muted)]">/</span>
-          <span class="text-[var(--text-primary)] font-semibold">{isTr ? 'VERİ & DEPOLAMA ŞEMALARI' : 'DATA & STORAGE SCHEMAS'}</span>
+        <div class="font-mono text-xs tracking-wider uppercase flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[var(--accent)] font-bold">05</span>
+            <span class="text-[var(--text-muted)]">/</span>
+            <span class="text-[var(--text-primary)] font-semibold">{isTr ? 'VERİ & DEPOLAMA ŞEMALARI' : 'DATA & STORAGE SCHEMAS'}</span>
+          </div>
+          <ModuleInfoPopover id="05" locale={locale} />
         </div>
 
         <div class="flex flex-col justify-between min-h-[196px] gap-2">
@@ -152,10 +159,13 @@ const isTr = locale === 'tr';
     {/* 06 / DOCUMENT & ARCHIVE AUDIT */}
     <article id="documents" class="group py-10 lg:pl-8 flex flex-col justify-between gap-6">
       <div class="space-y-5">
-        <div class="font-mono text-xs tracking-wider uppercase flex items-center gap-2">
-          <span class="text-[var(--accent)] font-bold">06</span>
-          <span class="text-[var(--text-muted)]">/</span>
-          <span class="text-[var(--text-primary)] font-semibold">{isTr ? 'BELGE & ARŞİV DENETİMİ' : 'DOCUMENT & ARCHIVE AUDIT'}</span>
+        <div class="font-mono text-xs tracking-wider uppercase flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[var(--accent)] font-bold">06</span>
+            <span class="text-[var(--text-muted)]">/</span>
+            <span class="text-[var(--text-primary)] font-semibold">{isTr ? 'BELGE & ARŞİV DENETİMİ' : 'DOCUMENT & ARCHIVE AUDIT'}</span>
+          </div>
+          <ModuleInfoPopover id="06" locale={locale} />
         </div>
 
         <div class="flex flex-col justify-between min-h-[196px] gap-2">
